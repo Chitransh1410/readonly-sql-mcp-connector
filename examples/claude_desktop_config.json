@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "erp-readonly": {
+      "command": "python",
+      "args": ["-m", "readonly_sql_mcp.server"],
+      "env": {
+        "RO_SQL_URL": "mssql+odbc://DRIVER={ODBC Driver 18 for SQL Server};SERVER=erp-sql.internal;DATABASE=ERP;UID=claude_ro;PWD=${ERP_RO_PASSWORD};Encrypt=yes",
+        "RO_SQL_ALLOW": "customer,customer_order,order_line,invoice,part,stock",
+        "RO_SQL_MAX_ROWS": "500",
+        "RO_SQL_AUDIT": "logs/audit.jsonl"
+      }
+    }
+  }
+}
